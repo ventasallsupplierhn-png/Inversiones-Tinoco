@@ -1,0 +1,40 @@
+# Vuelve a generar el sitio con los productos del catálogo (Supabase) y lo publica.
+# Corre sola cada hora; también se puede correr a mano en la pestaña Actions ▸ "Publicar sitio" ▸ Run workflow.
+name: Publicar sitio
+
+on:
+  schedule:
+    - cron: '17 * * * *'      # cada hora, al minuto 17
+  workflow_dispatch:
+  push:
+    paths:
+      - '_generador/**'        # al cambiar textos, horarios o el diseño
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-sitio
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Generar páginas
+        run: node _generador/generar.mjs
+      - name: Guardar cambios (solo si algo cambió)
+        run: |
+          git config user.name "publicar-sitio"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sin cambios en el catálogo."
+          else
+            git commit -m "Actualización automática del catálogo"
+            git push
+          fi

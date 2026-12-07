@@ -1,0 +1,127 @@
+{
+  "_ayuda": "Datos del sitio inversionestinoco.com. Cambie aquí horarios, teléfonos, enlaces de Maps y redes. Lo que esté en null no se muestra. Al guardar, el sitio se vuelve a publicar solo en unos minutos.",
+  "dominio": "https://inversionestinoco.com",
+  "grupo": {
+    "nombre": "Representaciones e Inversiones Tinoco",
+    "razon_social": "Representaciones e Inversiones Tinoco S. de R. L.",
+    "lema": "Grupo de empresas",
+    "whatsapp": "50488259297",
+    "correo": "yassertt@hotmail.com",
+    "facebook": null,
+    "instagram": null,
+    "tiktok": null
+  },
+  "supabase": {
+    "url": "https://swjccmziyjtshqeqntlq.supabase.co",
+    "clave_publica": "sb_publishable_XOZ38hBxCZC4bUiktw9fqA_tm28UqOP"
+  },
+  "empresas": {
+    "zacapa": {
+      "nombre": "Muebles Zacapa",
+      "marca_bd": "Muebles Zacapa",
+      "ruta": "muebles-zacapa",
+      "color": "#6b3f21",
+      "logo": "/recursos/img/logo-zacapa.jpg",
+      "portada": "/recursos/img/portada-m22.jpg",
+      "lema": "Muebles y carpintería fina en madera",
+      "descripcion": "Cocinas, closets, comedores, puertas, muebles de oficina y carpintería fina en madera, fabricados a la medida en Honduras.",
+      "whatsapp": "50488259297",
+      "tipo_schema": "FurnitureStore",
+      "precio_desde": true,
+      "ubicacion": null
+    },
+    "vitra": {
+      "nombre": "Vitra House",
+      "marca_bd": "VitraHouse",
+      "ruta": "vitra-house",
+      "color": "#0d6fb0",
+      "logo": "/recursos/img/logo-vitra.jpg",
+      "portada": "/recursos/img/vitra-promo.jpg",
+      "lema": "Ventanas, puertas y vidrio en PVC y aluminio",
+      "descripcion": "Ventanas y puertas de PVC y aluminio, mamparas de baño, fachadas y trabajos en vidrio para casas y negocios, con instalación.",
+      "whatsapp": "50488259297",
+      "tipo_schema": "HomeAndConstructionBusiness",
+      "precio_desde": true,
+      "ubicacion": {
+        "_ayuda": "Taller de Vitra House. Encontrado en Google Maps como «VitraHouse». Complete la dirección exacta, el horario y el teléfono cuando los tenga.",
+        "titulo": "Taller Vitra House",
+        "direccion": null,
+        "referencia": null,
+        "ciudad": "Dulce Nombre de Copán",
+        "departamento": "Copán",
+        "horario": null,
+        "telefono": null,
+        "mapa": "https://maps.google.com/maps?cid=11893011142057737105",
+        "coordenadas": "14.8512702,-88.8335265"
+      },
+      "promo": null,
+      "portada_anterior": "/recursos/img/portada-v9.jpg",
+      "portada_alt": "Afiche de Vitra House: ventanas y puertas en PVC y aluminio",
+      "portada_pos": "center top"
+    }
+  },
+  "farmacias": {
+    "nombre": "Farmacias de Occidente",
+    "ruta": "farmacias-de-occidente",
+    "color": "#c8161d",
+    "logo": "/recursos/img/logo-farmacias.jpg",
+    "descripcion": "Medicamentos, cuidado personal y atención cercana en Copán.",
+    "whatsapp": null,
+    "servicios": [
+      "Medicamentos",
+      "Cuidado personal",
+      "Productos para bebé",
+      "Vitaminas y suplementos"
+    ],
+    "sucursales": [
+      {
+        "nombre": "Farmacias de Occidente · Dulce Nombre de Copán",
+        "direccion": "Barrio Morazán",
+        "ciudad": "Dulce Nombre de Copán",
+        "departamento": "Copán",
+        "telefono": null,
+        "whatsapp": null,
+        "horario": null,
+        "mapa": "https://www.google.com/maps/place/Farmacias+de+Occidente/@14.8539788,-88.8339249,17z/data=!4m6!3m5!1s0x8f63f90026a8aff5:0x59188feccdd65d13!8m2!3d14.8539788!4d-88.8339249!16s%2Fg%2F11zky66sd1",
+        "coordenadas": "14.8539788,-88.8339249"
+      },
+      {
+        "nombre": "Farmacias de Occidente · Florida, Copán",
+        "direccion": "Barrio El Centro, Parque Central",
+        "ciudad": "Florida",
+        "departamento": "Copán",
+        "telefono": null,
+        "whatsapp": null,
+        "horario": null,
+        "mapa": null
+      }
+    ],
+    "banner": "/recursos/img/farmacias-banner.jpg",
+    "lema": "Salud y confianza para tu familia"
+  },
+  "allsupplier": {
+    "nombre": "All Supplier HN",
+    "color": "#d6311f",
+    "logo": "/recursos/img/logo-allsupplier.jpg",
+    "descripcion": "Tienda en línea de productos traídos del exterior: calzado, ropa casual, herramientas y artículos deportivos, con envío a toda Honduras.",
+    "whatsapp": "50488259297",
+    "tienda_url": "https://kfco.app/collections/all-supplier-hn",
+    "facebook": null,
+    "instagram": null,
+    "tienda_nombre": "KFco",
+    "pagina_propia": true,
+    "ruta": "all-supplier-hn",
+    "productos_json": "https://kfco.app/collections/all-supplier-hn/products.json?limit=250",
+    "_nota": "Con \"pagina_propia\": true el sitio arma una página de All Supplier HN con sus productos, pero cada producto y botón lleva a su tienda en KFco. Con false, la tarjeta lleva directo a la tienda."
+  },
+  "nosotros": {
+    "_ayuda": "Lo que esté vacío (null o []) no se muestra. 'datos' sale como franja de confianza en el inicio. Las reseñas deben ser de clientes reales y con su permiso.",
+    "historia": [],
+    "foto_principal": null,
+    "datos": [],
+    "equipo": [],
+    "fotos_taller": [],
+    "resenas": [],
+    "resenas_google": null
+  }
+}

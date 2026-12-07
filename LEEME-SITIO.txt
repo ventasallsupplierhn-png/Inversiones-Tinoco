@@ -1,0 +1,112 @@
+=====================================================================
+ SITIO WEB  inversionestinoco.com
+ Representaciones e Inversiones Tinoco S. de R. L.
+=====================================================================
+
+QUÉ ES
+- Catálogo oficial de Muebles Zacapa y Vitra House, del grupo
+  Representaciones e Inversiones Tinoco.
+- Farmacias de Occidente: página corta con sucursales, mapas y WhatsApp.
+- All Supplier HN: página con sus productos leídos de su tienda en KFco;
+  cada producto y botón lleva a KFco para comprar. Para que la tarjeta
+  vaya directo a KFco, ponga "pagina_propia": false en sitio.json.
+- La ADMINISTRACIÓN del catálogo sigue en el sistema
+  (sistema.inversionestinoco.com > Catálogo). El sitio solo lo muestra.
+- Cada producto del catálogo tiene su propia página, ya escrita en HTML,
+  para que Google y Bing la puedan leer e indexar.
+- Los productos salen del catálogo en Supabase (lo mismo que editan
+  desde el sistema). Cada hora el sitio se actualiza solo.
+- "Mi cotización": el cliente junta productos y los manda por WhatsApp;
+  la solicitud también queda guardada en el sistema (Solicitudes).
+
+---------------------------------------------------------------------
+PASO 1 - Subir los archivos (repositorio Catalogo-unificado.)
+---------------------------------------------------------------------
+ 1. GitHub > repositorio Catalogo-unificado. > Add file > Upload files.
+ 2. Arrastre TODO el contenido del ZIP (carpetas _generador, recursos,
+    .github y los archivos sueltos). Commit changes.
+    * Si su computadora oculta la carpeta .github, súbala aparte:
+      Add file > Create new file > escriba .github/workflows/publicar.yml
+      y pegue el contenido del archivo.
+ 3. Al subir, GitHub arma el sitio solo (pestaña Actions > "Publicar
+    sitio", tarda 1 o 2 minutos). Si no arranca: Actions > Publicar sitio
+    > Run workflow.
+ 4. Los archivos viejos del catálogo (base-original.json, etc.) pueden
+    quedarse; no estorban. El index.html viejo se reemplaza solo.
+
+---------------------------------------------------------------------
+PASO 2 - Dominio en GitHub (primero aquí, antes que en Cloudflare)
+---------------------------------------------------------------------
+ 1. Repositorio Catalogo-unificado. > Settings > Pages.
+ 2. Custom domain: inversionestinoco.com  > Save.
+
+---------------------------------------------------------------------
+PASO 3 - Cloudflare > inversionestinoco.com > DNS > Records
+---------------------------------------------------------------------
+ Agregue estos registros, TODOS con la nube GRIS ("DNS only"):
+
+   Tipo   Nombre   Contenido
+   A      @        185.199.108.153
+   A      @        185.199.109.153
+   A      @        185.199.110.153
+   A      @        185.199.111.153
+   CNAME  www      ventasallsupplierhn-png.github.io
+
+ (El registro "sistema" que ya existe NO se toca.)
+ Después, en GitHub > Settings > Pages: espere "DNS check successful"
+ y marque "Enforce HTTPS". www.inversionestinoco.com lleva solo a
+ inversionestinoco.com. La dirección vieja de github.io también.
+
+---------------------------------------------------------------------
+PASO 4 - Google y Bing (cuando el sitio ya abra con candado)
+---------------------------------------------------------------------
+ 1. search.google.com/search-console > Agregar propiedad > "Dominio" >
+    inversionestinoco.com. Google le da un registro TXT: péguelo en
+    Cloudflare (DNS > Add record > TXT, nombre @). Verificar.
+ 2. En Search Console > Sitemaps: escriba sitemap.xml > Enviar.
+ 3. bing.com/webmasters > Importar desde Google Search Console.
+ 4. Perfil de Empresa en Google (business.google.com/add) para cada
+    sucursal de Farmacias de Occidente y cada negocio. Sitio web:
+    https://inversionestinoco.com/farmacias-de-occidente/ (o el de
+    cada empresa).
+
+---------------------------------------------------------------------
+CÓMO CAMBIAR DATOS (horarios, WhatsApp, mapas, redes)
+---------------------------------------------------------------------
+ Archivo: _generador/sitio.json (en GitHub, botón del lápiz para editar).
+ - Lo que está en null no se muestra. Escriba el dato entre comillas.
+   Ej.:  "horario": "Lunes a sábado, 7:00 a. m. – 8:00 p. m.",
+         "whatsapp": "50499998888",
+         "mapa": "https://maps.app.goo.gl/....",
+         "coordenadas": "14.8505,-88.9031"   (opcional, para el mapa exacto)
+ - Ubicación de Vitra House o Muebles Zacapa: "empresas" > "vitra" (o "zacapa")
+   > "ubicacion". Ahí van "direccion", "referencia", "horario", "telefono",
+   "mapa" y "coordenadas". Muebles Zacapa tiene "ubicacion": null (no se
+   muestra); para activarla, copie el bloque de Vitra y cambie los datos.
+ - Foto de la tarjeta de cada empresa en el inicio: "portada". Vitra House usa
+   su afiche (recursos/img/vitra-promo.jpg); "portada_pos" decide qué parte se
+   ve ("center top" = la parte de arriba). La foto anterior quedó anotada en
+   "portada_anterior" por si quiere volver a ella.
+ - All Supplier HN: "tienda_url" (enlace de su tienda en línea).
+ - Al guardar (Commit changes), el sitio se vuelve a publicar solo.
+ - Cuide las comas y comillas: si el archivo queda mal escrito, la
+   publicación avisa error en Actions y el sitio anterior sigue igual.
+
+QUIÉNES SOMOS, CONFIANZA Y RESEÑAS (sitio.json > "nosotros")
+ - "historia": ["Primer párrafo...", "Segundo párrafo..."]
+ - "datos": [{"valor": "15 años", "texto": "de experiencia"}, ...]
+   (sale como franja en el inicio; escriba solo lo que sea cierto)
+ - "equipo": [{"nombre": "...", "cargo": "...", "foto": "/recursos/img/equipo-1.jpg"}]
+ - "fotos_taller": ["/recursos/img/taller-1.jpg", ...]
+ - "resenas": [{"nombre": "...", "ciudad": "...", "empresa": "Muebles Zacapa",
+               "estrellas": 5, "texto": "...", "foto": "/recursos/img/resena-1.jpg"}]
+   Solo reseñas reales y con permiso del cliente.
+ - "resenas_google": enlace a las reseñas del Perfil de Empresa en Google.
+ Las fotos se suben a la carpeta recursos/img (Add file > Upload files).
+
+PRECIO "DESDE": en "empresas", "precio_desde": true muestra "Desde L ..."
+en los productos que tengan precio. false muestra el precio exacto.
+
+PRODUCTOS: se editan en el sistema (Catálogo). El nombre del producto
+es su dirección web y su título en Google: use nombres que digan qué
+es ("Cocina en caoba con isla", no "Pieza 01").

@@ -1,0 +1,39 @@
+# Mantiene activo el proyecto de Supabase (el plan gratis se pausa tras 7 días sin actividad).
+# Consulta la base de datos una vez al día y, una vez al mes, deja una marca en el
+# repositorio para que GitHub no apague esta tarea por falta de movimiento.
+name: Mantener Supabase activo
+
+on:
+  schedule:
+    - cron: '23 13 * * *'   # todos los días, 7:23 a. m. hora de Honduras
+    - cron: '41 14 1 * *'   # el día 1 de cada mes
+  workflow_dispatch:         # permite ejecutarla a mano desde la pestaña Actions
+
+permissions:
+  contents: write
+
+jobs:
+  activo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar la base de datos
+        run: |
+          curl -fsS "https://swjccmziyjtshqeqntlq.supabase.co/rest/v1/catalogo_productos?select=id&limit=1" \
+            -H "apikey: sb_publishable_XOZ38hBxCZC4bUiktw9fqA_tm28UqOP" \
+            -H "Authorization: Bearer sb_publishable_XOZ38hBxCZC4bUiktw9fqA_tm28UqOP"
+          echo ""
+          echo "Supabase respondió correctamente."
+
+      - name: Descargar el repositorio (solo el día 1 o a mano)
+        if: github.event.schedule == '41 14 1 * *' || github.event_name == 'workflow_dispatch'
+        uses: actions/checkout@v4
+
+      - name: Registrar actividad mensual
+        if: github.event.schedule == '41 14 1 * *' || github.event_name == 'workflow_dispatch'
+        run: |
+          date -u > .ultima-actividad
+          git config user.name "mantener-activo"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .ultima-actividad
+          git commit -m "Actividad mensual automática" || exit 0
+          git push
